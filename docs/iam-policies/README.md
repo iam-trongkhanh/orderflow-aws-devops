@@ -8,8 +8,9 @@ Everything the operator user `orderflow-operator` can do, and why. Replace `<ACC
 | `ReadOnlyAccess` | AWS managed | Read-only `describe` calls for verification. Broad; to be narrowed later | — |
 | `OrderFlowTerraformDeployPolicy` | Customer managed | Lets Terraform create, change and delete the 40 OrderFlow resources | Not published yet |
 | `orderflow-operator-ssm-session` | Customer managed | Shell on the OrderFlow EC2 instance through Session Manager, own sessions only | [JSON](orderflow-operator-ssm-session.json) |
+| `orderflow-operator-terraform-secrets` | Customer managed | Lets Terraform manage secrets named `orderflow/*` and the inline policies of `orderflow-ec2-role` ([INC-04](../incidents/INC-04-terraform-createsecret-denied.md)) | [JSON](orderflow-operator-terraform-secrets.json) |
 
-The EC2 instance role `orderflow-ec2-role` is defined in [`iam.tf`](../../infra/terraform/iam.tf): SSM core, ECR pull-only and CloudWatch agent.
+The EC2 instance role `orderflow-ec2-role` is defined in [`iam.tf`](../../infra/terraform/iam.tf): SSM core, ECR pull-only, CloudWatch agent, and an inline policy that may only read the secret `orderflow/app/database`.
 
 ## Export a policy you already have
 

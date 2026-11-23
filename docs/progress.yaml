@@ -1,7 +1,7 @@
 # Machine-readable progress for OrderFlow. Update on every checkpoint; never delete past entries.
 # Status vocabulary: THEORY_LEARNED, PRACTICED, PLAN_PASS, APPLIED, VERIFIED_LOCAL, VERIFIED_AWS_EC2,
 # VERIFIED_EKS, RECOVERED_PASS, SELF_REPORTED, BLOCKED, EVIDENCE_MISSING, NOT_STARTED.
-updated_at: "2026-11-20T10:14:00+07:00"
+updated_at: "2026-11-23T16:45:00+07:00"
 current:
   phase: P1
   checkpoint: M3-03
@@ -16,6 +16,16 @@ aws:
   billable: [EC2 t3.medium, EBS gp3 30GiB, RDS db.t4g.micro 20GiB, ALB, public IPv4, Secrets Manager secret]
   actual_cost: NOT_RECORDED
 checkpoints:
+  - id: M3-03.6a
+    at: "2026-11-23T16:45:00+07:00"
+    result: "Secret orderflow/app/database created by Terraform (random 32-char password, host, port, dbname); EC2 role may only GetSecretValue on it; aws_instance.api protected with ignore_changes = [ami] after a plan tried to replace it; outputs added"
+    status: APPLIED   # becomes VERIFIED when the API logs in with this secret
+    evidence: [EV-20261123-P1-01, EV-20261123-P1-02, EV-20261123-P1-03, git:infra/app-db-secret]
+  - id: INC-04
+    at: "2026-11-23T16:45:00+07:00"
+    result: "Apply stopped at secretsmanager:CreateSecret (operator lacked permission); scoped policy added; re-plan 3 to add; apply complete"
+    status: RECOVERED_PASS
+    evidence: [EV-20261123-P1-02, EV-20261123-P1-03]
   - id: M3-03.5
     at: "2026-11-20T10:14:00+07:00"
     result: "EC2 pulled orderflow-api:7ded466 with its instance role (digest sha256:05c7fdef...), image is linux/amd64, node --version prints v26.13.0"

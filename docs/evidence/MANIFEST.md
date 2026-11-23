@@ -24,6 +24,9 @@ Evidence ID: `EV-YYYYMMDD-<phase>-<n>`. File name: `YYYYMMDD-HHMM_<checkpoint>_<
 | EV-20261119-P1-09 | `20261119-1232_M3-03_git-push.png` | Push `ea4196f..7ded466`, commits `cc49d3a`, `7ded466` | — | ACTUAL_CAPTURE | No |
 | EV-20261119-P1-10 | `20261119-1509_M3-03_ecr-push.png` | Docker engine error, then build 112 s, push, tag `7ded466` with index and image digests | Account ID | ACTUAL_CAPTURE | No |
 | EV-20261120-P1-01 | `20261120-1014_M3-03_ec2-pull.png` | ECR login with the instance role, pull with the same index digest, `linux/amd64`, `v26.13.0` | Account ID, instance ID | ACTUAL_CAPTURE | No |
+| EV-20261123-P1-01 | `20261123-1617_M3-03_plan-replaces-ec2.png` | Plan wanted `6 to add, 2 to destroy`: target group attachment replaced because the instance ID would change | Account ID | ACTUAL_CAPTURE | No |
+| EV-20261123-P1-02 | `20261123-1624_INC-04_createsecret-denied.png` | Apply stopped: `secretsmanager:CreateSecret` not allowed for the operator | Account ID | ACTUAL_CAPTURE | No |
+| EV-20261123-P1-03 | `20261123-1645_INC-04_apply-complete.png` | Re-plan `3 to add`, `Apply complete! Resources: 3 added`, outputs with the secret ARN | Account ID, subnet and VPC IDs | ACTUAL_CAPTURE | No |
 | EV-20261112-P1-01 | Terraform apply output, 2026-11-12 | 39 resources, then RDS `Creation complete after 7m30s` | Account ID | NOT_CAPTURED | No |
 
 Still capturable while resources exist: policy page (JSON and Tags tabs), exported `OrderFlowTerraformDeployPolicy`, original Terraform output from the chat history of 2026-11-12.

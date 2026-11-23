@@ -223,7 +223,7 @@ AWS identity, secrets, access · phases P1/P9
 
 | ID | Scenario | Env | Status | Evidence |
 | --- | --- | --- | --- | --- |
-| IAM-001 | Deployment user can read but lacks CreateVpc/CreateRole/RequestCertificate | AWS | `RECOVERED_PASS` | INC-01, 2026-11-12; raw log to backfill |
+| IAM-001 | Deployment user can read but lacks CreateVpc/CreateRole/RequestCertificate | AWS | `RECOVERED_PASS` | INC-01, 2026-11-12; raw log to backfill. Repeat: [INC-04](INC-04-terraform-createsecret-denied.md), 2026-11-23 (CreateSecret) |
 | IAM-002 | iam:PassRole missing even though CreateRole succeeded | — | `NOT_STARTED` |  |
 | IAM-003 | Wrong AWS_PROFILE/Region/account can target unrelated resources | — | `NOT_STARTED` |  |
 | IAM-004 | AWS SSO credentials expired; session/token troubleshooting | — | `NOT_STARTED` |  |

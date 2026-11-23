@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-11-23
+
+- Secret for the API database login, read-only access for the EC2 role, Terraform outputs (branch `infra/app-db-secret`).
+- EC2 kept when the latest AMI changes (`ignore_changes = [ami]`).
+- INC-04 write-up and the `orderflow-operator-terraform-secrets` policy.
+
 ## 2026-11-20
 
 - Part 2, section 2: pull the image on EC2 with the instance role and check the CPU architecture.
