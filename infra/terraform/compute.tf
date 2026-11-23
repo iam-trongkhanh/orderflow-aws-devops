@@ -31,4 +31,11 @@ resource "aws_instance" "api" {
     Name    = "orderflow-api"
     Project = "CLOUD-PROD-001"
   }
+
+  # A new AL2023 release changes the SSM "latest" AMI and would force a new
+  # instance on any unrelated apply. Keep the running server; move to a new AMI
+  # on purpose with: terraform apply -replace=aws_instance.api
+  lifecycle {
+    ignore_changes = [ami]
+  }
 }
