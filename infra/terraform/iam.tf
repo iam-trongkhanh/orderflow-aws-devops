@@ -48,3 +48,19 @@ resource "aws_iam_instance_profile" "ec2" {
     Name = "orderflow-ec2-profile"
   }
 }
+
+# 4. Secrets Manager — the API reads its own database login, and nothing else
+data "aws_iam_policy_document" "ec2_read_app_db_secret" {
+  statement {
+    sid       = "ReadAppDatabaseSecret"
+    effect    = "Allow"
+    actions   = ["secretsmanager:GetSecretValue"]
+    resources = [aws_secretsmanager_secret.app_db.arn]
+  }
+}
+
+resource "aws_iam_role_policy" "ec2_read_app_db_secret" {
+  name   = "orderflow-read-app-db-secret"
+  role   = aws_iam_role.ec2.name
+  policy = data.aws_iam_policy_document.ec2_read_app_db_secret.json
+}
