@@ -11,7 +11,7 @@ try {
   compose('config','--quiet');
   compose('up','--build','-d'); await ready();
   const id=compose('ps','-q','api');
-  const user=execFileSync('docker',['exec',id,'id','-u'],{encoding:'utf8'}).trim(); assert.notEqual(user,'0');
+  const user=execFileSync('docker',['exec',id,'node','-p','process.getuid()'],{encoding:'utf8'}).trim(); assert.notEqual(user,'0');
   const response=await fetch(base+'/orders',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({item_name:'compose persistence',quantity:1})});
   assert.equal(response.status,201); const order=await response.json();
   compose('stop','db');
